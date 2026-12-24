@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "socialglot"
 version = "0.1.0"
-description = ""
+description = "Multilingual social language-exchange web app built with Python & Django"
 authors = ["JalalBelsifar"]
 
 [tool.poetry.dependencies]
