@@ -159,3 +159,8 @@ cython_debug/
 .env.production.local
 
 static 
+
+# Project uploads and IDE folders
+uploads/
+.idea/
+.vscode/
