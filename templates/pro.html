@@ -1,0 +1,37 @@
+{% extends 'base.html' %} {% block content %}
+{% load static %}
+
+<br />
+{% include "navbar.html" %} {% if request.user.is_authenticated %}
+
+<h1>Profile Page</h1>
+<img src="{% static 'smash.jpg' %}" height=300></img>
+<img class="img-thumbnail m-auto" src="{{ profile_user.avatar.url }}" 
+       style="width: 200px; height: 200px; margin: 3px 0;" />
+
+<!-- {% for post in profile_post %}
+{% if post.image %}
+<a href="/pro/{{post.id}}/">
+   <img class="img-thumbnail m-auto" src="{{ profile_user.avatar.url }}" 
+       style="width: 200px; height: 200px; margin: 3px 0;" />
+</a>
+{% else %}
+<a href="/pro/{{post.id}}/">
+   <img class="img-thumbnail" src="{{ profile_user.avatar.url }}"
+       style="width: 258px; height: 258px" />
+</a> 
+{% endif %} 
+{% endfor %} -->
+
+<hr>
+<h2>{{ request.user.username }}'s Page</h2>
+<a href="/edit_profile/{{ request.user.id }}/" class="btn btn-primary"> Edit profile</a>
+<h3>Following: {{ profile_user.follower.count }}</h3>
+<h3>Bio: {{ profile_user.bio }}</h3>
+
+<button><a href="/follow/{{profile_user.id}}/">follow👍</a></button>
+<button><a href="/unfollow/{{profile_user.id}}/">unfollow👎</a></button>
+
+{% endif %}
+
+{% endblock %}

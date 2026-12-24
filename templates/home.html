@@ -1,0 +1,48 @@
+{% extends 'base.html' %} {% block content %}
+<br />
+{% include "navbar.html" %} {% if request.user.is_authenticated %}
+
+ <h2><strong><i>💧 Welcome to SocialGlot <i/></strong> {{ request.user.username }}!</h2>
+    <br>
+    {% for meetup in meetups2 %}
+    <ul>
+        <div>
+    <li><h3>Username: {{meetup.username}}</h3></li>
+    <li><h3>Email: {{meetup.email}}</h3></li>
+    <li><h3>Website: {{meetup.website}}</h3></li>
+    <li><h3>Age : {{meetup.age}}</h3></li>
+    <li><h3>Bio :{{meetup.bio}}</h3></li>
+    <br>
+</ul>
+</div>
+
+    {% endfor %}
+    <!-- <h3>{{meetups}}</h3> -->
+
+{% endif %}
+<section>
+    <h2>Upcoming Meetups</h2>
+    <ol>
+      {% for meetup_item in meetups %}
+        {{ meetup_item.title}}
+        {{meetup_item.slug }}
+        {{meetup_item.location }}
+        {{meetup_item.participants}}
+        {{meetup_item.id }}
+        {{meetup_item.organizer_email }}
+        {{meetup_item.description }}
+        {{meetup_item.date }}
+
+
+
+
+
+
+      {% endfor %}
+    </ol>
+  </section>
+  
+
+{% endblock %}
+
+

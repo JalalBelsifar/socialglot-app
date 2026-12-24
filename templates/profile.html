@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+
+<body>
+    
+
+    <div class="card test">
+        <div class="d-flex justify-content-start flex-wrap white">
+            {% if pro.avatar %}
+            <h5 style="text-align:center">
+                <div class="chipcontainerprofile">
+                    <div class="chipprofile">
+                        <img src="{{ pro.avatar.url }}" alt="Person" width="20" height="20">
+                        <div class="usernameprofile">{{ pro.username }} ❤</div>
+                    </div>
+                </div>
+
+                <img class="img-thumbnail m-auto" src="{{ pro.avatar.url }}" alt="{{pro.username}}"
+                    style="width: 370px; height: 250px" />
+                <div style="margin: 16px 0;">
+                    <p> <strong>✔️First Name: {{pro.first_name}}</strong></p>
+                    <p> <strong>✔️Last Name: {{pro.last_name}}</strong></p>
+                    <p> <strong>📧 email: {{pro.email}}</strong></p>
+                    <a href="#"><i class="fa fa-twitter"></i></a>
+                    <a href="#"><i class="fa fa-linkedin"></i></a>
+                    <a href="#"><i class="fa fa-facebook"></i></a>
+                    <br /><br />
+                    {% if request.user.id == pro.id %}
+                    <div class="detail">
+                        <a href='edit/' class="">⌨️</a>
+                        <a href='delete/' class=""
+                            onclick="return confirm('🛑 Are you 💯 sure you want to delete your anime profile 👨‍💻 ⁉️')">❌</a>
+                    </div>
+                    {% endif %}
+                    <br />
+                    <div class="">
+                        <div class="d-flex justify-content-start">
+                            <p class="h3"></p>
+
+                            {% if request.user.id != pro.id %}
+                            {% if pro in user_following %}
+                            <p class="unfollow"><a href="/unfollow/{{ pro.id }}/" type="button" class="">❌Unfollow</a>
+                            </p>
+                            {% else %}
+                            <h1>
+
+                            </h1>
+                            <p class="follow"><a href="/follow/{{ pro.id }}" type="button" class=""> ✔️ Follow</a></p>
+                            {% endif %}
+                            {% endif %}
+
+                        </div>
+                    </div>
+                </div>
+                <p class="aboutme">🎴 About me: 👁️‍🗨️ {{pro.bio}}</p>
+                <p><strong> ©️ アニメ enthusiast since: {{ pro.created_on }}</strong></p>
+
+                <p><a href="/">
+                        <button>
+                            🏠
+
+                            <a href="/newpost/">🐱‍🏍</a>
+                            <a href="/animefeed/">🐱‍👤</a>
+                            <a href="javascript:history.go(-1)">㊗️</a>
+
+                        </button>
+                    </a>
+
+                    {% else %}
+                    <img class="img-thumbnail" src="/static/images/default.jpg" alt="{{ pro.username }}"
+                        style="width: 150px; max-height: 200px" />
+                    {% endif %}
+
+
+        </div>
+
+</body>
+
+</html>
+
+{% endblock %}
